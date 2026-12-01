@@ -122,8 +122,20 @@ img { display: block; width: 100%; }
 }
 .button-outline { background: transparent; color: var(--paper); }
 .button:hover { background: var(--paper); border-color: var(--paper); color: var(--night); }
-.hero-portrait { padding: .55rem; border: 1px solid #e6c48da6; }
-.hero-portrait img { aspect-ratio: 4 / 4.5; object-fit: cover; object-position: center 36%; }
+.hero-portrait {
+  justify-self: end;
+  width: min(100%, 23rem);
+  padding: .5rem;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: #221e19a6;
+}
+.hero-portrait img {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 30%;
+}
 
 .split {
   display: grid;
@@ -176,6 +188,5 @@ h2 + .text-link { margin-top: .85rem; }
   .header-inner { align-items: flex-start; flex-direction: column; gap: .45rem; }
   .hero-inner, .split, .research-grid { grid-template-columns: 1fr; }
   .hero { background-image: linear-gradient(#221e19ed, #221e198c), url("../images/portfolio-strata.webp"); }
-  .hero-portrait { width: min(100%, 23rem); }
-  .hero-portrait img { aspect-ratio: 5 / 4; }
+  .hero-portrait { justify-self: center; width: min(100%, 17rem); }
 }
