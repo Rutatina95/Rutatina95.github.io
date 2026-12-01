@@ -1,0 +1,11 @@
+<ul class="publication-list">
+  {% for paper in site.data.publications %}
+    <li class="publication">
+      <p class="eyebrow">{{ paper.type | escape }} <span aria-hidden="true">·</span> {{ paper.year }}</p>
+      <h3><a href="https://doi.org/{{ paper.doi | escape }}">{{ paper.title | escape }}</a></h3>
+      {% if include.full %}<p class="byline">{{ paper.authors | escape }}</p>{% endif %}
+      <p class="citation"><cite>{{ paper.journal | escape }}</cite>, {{ paper.citation }}</p>
+      {% if include.full %}<a class="text-link doi" href="https://doi.org/{{ paper.doi | escape }}">DOI {{ paper.doi | escape }}</a>{% endif %}
+    </li>
+  {% endfor %}
+</ul>

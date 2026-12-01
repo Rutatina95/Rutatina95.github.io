@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{ site.locale | replace: '_', '-' | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html locale=site.locale %}
+  <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="{{ '/' | relative_url }}">R.P. Kato</a>
+      <nav aria-label="Main navigation">
+        {% assign home = '/' | relative_url %}
+        <a href="{{ home }}"{% if page.url == '/' %} aria-current="page"{% endif %}>About</a>
+        <a href="{{ home }}#research">Research</a>
+        <a href="{{ '/publications/' | relative_url }}"{% if page.url == '/publications/' %} aria-current="page"{% endif %}>Publications</a>
+        <a class="nav-contact" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    {{ content }}
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Research and collaboration</h2>
+        <a class="footer-email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+      </div>
+      <div class="profile-links" aria-label="Professional profiles">
+        {% for link in site.author.links %}
+          {% if link.label == 'LinkedIn' or link.label == 'GitHub' %}
+            <a href="{{ link.url | escape }}">{{ link.label | escape }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
