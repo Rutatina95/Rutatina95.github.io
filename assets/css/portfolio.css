@@ -134,7 +134,7 @@ img { display: block; width: 100%; }
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center top;
 }
 
 .split {
